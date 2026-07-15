@@ -16,17 +16,18 @@ vLLM, **greedy decoding** (`temperature=0.0`, `max_new_tokens=1024`). `base` is 
 model; `trained` is the same model after **699 GRPO steps**. Both use the identical prompt and
 scoring pipeline (`src/my_reward.py`), so the numbers are directly comparable.
 
-| Metric | Base | Trained (step 699) | Δ |
-|---|---:|---:|---:|
-| **Accuracy** (pass@1, box-gated) | 18.7% | **80.0%** | **+61.3** |
-| `<think>…</think>` tag rate | 0.0% | 99.1% | +99.1 |
-| Correct order (`<think>…</think>…\boxed`) | 0.0% | 98.9% | +98.9 |
-| Numbered-steps rate | 44.7% | 100.0% | +55.3 |
-| Display-math rate | 31.0% | 97.2% | +66.2 |
-| Perfect-format rate | 0.0% | 0.0% | 0.0 |
-| Avg answer boxes / sample | 0.52 | 8.09 | +7.6 |
-| Generation-truncated rate | 70.5% | 100.0% | +29.5 |
-| Avg output length (tokens) | 801 | 1024 (cap) | — |
+
+| Metric                                      |  Base | Trained (step 699) |        Δ |
+| ------------------------------------------- | ----: | -----------------: | --------: |
+| **Accuracy** (pass@1, box-gated)            | 18.7% |          **80.0%** | **+61.3** |
+| `<think>…</think>` tag rate                |  0.0% |              99.1% |     +99.1 |
+| Correct order (`<think>…</think>…\boxed`) |  0.0% |              98.9% |     +98.9 |
+| Numbered-steps rate                         | 44.7% |             100.0% |     +55.3 |
+| Display-math rate                           | 31.0% |              97.2% |     +66.2 |
+| Perfect-format rate                         |  0.0% |               0.0% |       0.0 |
+| Avg answer boxes / sample                   |  0.52 |               8.09 |      +7.6 |
+| Generation-truncated rate                   | 70.5% |             100.0% |     +29.5 |
+| Avg output length (tokens)                  |   801 |         1024 (cap) |        — |
 
 > [!NOTE]
 > **The core R1-Zero effect worked.** Pure RL (no SFT) lifted GSM8K accuracy **18.7% → 80.0%**
@@ -72,6 +73,7 @@ The final answer is \(\boxed{18}\).
 1. Total eggs per day. \[ 16 \]
 ...
 ```
+
 </details>
 
 Reproduce: `results/base_vllm.{txt,json}` and `results/trained699_vllm.{txt,json}`
@@ -115,36 +117,40 @@ models/ data/ checkpoints/  # Base model, processed data, training checkpoints.
 ## Workflow
 
 1. **Download the base model**
+
    ```bash
    python src/download_model.py           # -> models/Qwen2.5-1.5B
    ```
-
 2. **Build the dataset** (writes `data/gsm8k/{train,test}.parquet` using `SYSTEM_PROMPT`)
+
    ```bash
    python src/preprocess_gsm8k.py
    ```
-
 3. **Train** (single-GPU GRPO + LoRA; writes FSDP checkpoints under `checkpoints/`)
+
    ```bash
    bash scripts/train.bash
    ```
+
    Change `EXP_NAME` in the script to start a fresh experiment; keeping it the same
    auto-resumes from the latest checkpoint.
-
 4. **Merge a checkpoint into a standard HF model** (evaluation loads this directly)
+
    ```bash
    # Set CHECKPOINT (the global_step_N dir to merge) in src/paths.py, then:
    python src/tools/merge_ckpt.py           # -> <CHECKPOINT>/merged_hf
    ```
+
    The script auto-locates the FSDP shard under `actor/` (searching recursively if needed) and
    merges the LoRA weights. For multi-shard (multi-GPU) checkpoints use verl's own merger:
    `python -m verl.model_merger merge --backend fsdp --local_dir <ckpt>/actor --target_dir <out>`.
-
 5. **Evaluate**
+
    ```bash
    # Edit src/evaluation/config.py: set model_path (a merged HF dir), num_samples, backend.
    python src/evaluation/run_eval.py
    ```
+
    Results are written to `results/<run_name>_<backend>.json` and `.txt`.
 
    To compare **base vs trained**, run twice with different `model_path` / `run_name`
@@ -155,15 +161,16 @@ models/ data/ checkpoints/  # Base model, processed data, training checkpoints.
 
 All evaluation settings live in `src/evaluation/config.py` (`EvalConfig`), set in code:
 
-| field            | meaning                                                            |
-|------------------|-------------------------------------------------------------------|
-| `model_path`     | Already-merged HF dir or HF repo id. Loaded directly (no merging). |
-| `run_name`       | Label used in the output filenames.                               |
-| `backend`        | `"vllm"` (GPU, fast) or `"transformers"` (GPU/CPU).               |
-| `device`,`dtype` | transformers backend; `device="cpu"` forces float32.              |
-| `num_samples`    | `0` = full test set (1319); otherwise the first N (shuffled).      |
-| `max_new_tokens`,`temperature`,`top_p`,`repetition_penalty` | generation controls (`temperature=0` = greedy). |
-| `batch_size`,`seed`,`preview` | transformers batch size; shuffle seed; #samples to print/save. |
+
+| field                                                       | meaning                                                            |
+| ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| `model_path`                                                | Already-merged HF dir or HF repo id. Loaded directly (no merging). |
+| `run_name`                                                  | Label used in the output filenames.                                |
+| `backend`                                                   | `"vllm"` (GPU, fast) or `"transformers"` (GPU/CPU).                |
+| `device`,`dtype`                                            | transformers backend;`device="cpu"` forces float32.                |
+| `num_samples`                                               | `0` = full test set (1319); otherwise the first N (shuffled).      |
+| `max_new_tokens`,`temperature`,`top_p`,`repetition_penalty` | generation controls (`temperature=0` = greedy).                    |
+| `batch_size`,`seed`,`preview`                               | transformers batch size; shuffle seed; #samples to print/save.     |
 
 ## Unified scoring criteria
 
@@ -190,11 +197,3 @@ Reported eval metrics: accuracy (pass@1, box-gated), generation-truncated rate (
 cap without EOS), no-box rate (the reward's truncation proxy), repetition rate, tag / order /
 perfect-format rates, numbered-steps / display-math / multiline rates, average boxes per
 sample (`>1` flags repetition), and average output length (tokens).
-
-## More
-
-- `docs/wandb_metrics_guide.md` — interpreting the training curves.
-- `docs/tuning_and_memory_guide.md` — tuning and fitting larger models on 24 GB.
-- `docs/reward_design_lessons.md` — why the reward looks the way it does (the "repeat to
-  2048" failure and how the reward was reshaped to fix it).
-- `docs/interview_prep.md` — project walkthrough + post-training / verl-tuning Q&A (中文).
