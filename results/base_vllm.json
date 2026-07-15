@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-07-15T12:08:05",
+  "config": {
+    "model_path": "/root/autodl-tmp/models/Qwen2.5-1.5B",
+    "run_name": "base",
+    "backend": "vllm",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "num_samples": 0,
+    "max_new_tokens": 1024,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "batch_size": 32,
+    "seed": 42
+  },
+  "metrics": {
+    "n": 1319,
+    "acc": 0.1865049279757392,
+    "gen_truncated_rate": 0.7050796057619408,
+    "no_box_rate": 0.7156937073540561,
+    "repetition_rate": 0.12130401819560273,
+    "tag_rate": 0.0,
+    "order_rate": 0.0,
+    "perfect_rate": 0.0,
+    "steps_rate": 0.4473085670962851,
+    "math_rate": 0.3100833965125095,
+    "multiline_rate": 0.9643669446550417,
+    "avg_n_boxed": 0.5238817285822593,
+    "avg_len": 801.3343442001516
+  },
+  "previews": [
+    {
+      "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+      "gen": "1. Calculate the total number of eggs laid per day:\n\\[ 16 \\text{ eggs/day} \\]\n\n2. Calculate the number of eggs eaten for breakfast:\n\\[ 3 \\text{ eggs/day} \\]\n\n3. Calculate the number of eggs used to bake muffins:\n\\[ 4 \\text{ eggs/day} \\]\n\n4. Calculate the number of eggs left for sale at the farmers' market:\n\\[ 16 - 3 - 4 = 9 \\text{ eggs/day} \\]\n\n5. Calculate the total revenue from selling the eggs at $2 per egg:\n\\[ 9 \\text{ eggs/day} \\times \\$2/\\text{egg} = \\$18/\\text{day} \\]\n\nThe final answer is \\(\\boxed{18}\\).Ņ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\nŅ\n",
+      "pred": "18",
+      "gt": "18",
+      "correct": true,
+      "perfect": false,
+      "repeated": true,
+      "no_box": false,
+      "gen_truncated": true,
+      "n_boxed": 1,
+      "len": 1024
+    },
+    {
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+      "gen": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?ocz\noczassistant\nA",
+      "pred": "2",
+      "gt": "3",
+      "correct": false,
+      "perfect": false,
+      "repeated": false,
+      "no_box": true,
+      "gen_truncated": true,
+      "n_boxed": 0,
+      "len": 1024
+    },
+    {
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+      "gen": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?ocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz\nocz",
+      "pred": "150",
+      "gt": "70000",
+      "correct": false,
+      "perfect": false,
+      "repeated": true,
+      "no_box": true,
+      "gen_truncated": true,
+      "n_boxed": 0,
+      "len": 1024
+    }
+  ]
+}

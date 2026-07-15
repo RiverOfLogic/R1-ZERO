@@ -6,8 +6,76 @@ model on GSM8K. Training runs on a **single 24 GB GPU** using **LoRA** on top of
 [verl](https://github.com/volcengine/verl) framework.
 
 The goal is not just higher accuracy but to watch **chain-of-thought behavior emerge**:
-the model learning to reason inside `<think>...</think>` and answer inside
-`<answer>...</answer>`, growing longer, more self-correcting solutions over training.
+the model learning to reason inside `<think>...</think>` and give its final answer as
+`\(\boxed{N}\)`, growing longer, more structured solutions over training.
+
+## Results
+
+**Qwen2.5-1.5B**, GRPO + LoRA, evaluated on the **full GSM8K test set (1,319 problems)** with
+vLLM, **greedy decoding** (`temperature=0.0`, `max_new_tokens=1024`). `base` is the untuned
+model; `trained` is the same model after **699 GRPO steps**. Both use the identical prompt and
+scoring pipeline (`src/my_reward.py`), so the numbers are directly comparable.
+
+| Metric | Base | Trained (step 699) | Δ |
+|---|---:|---:|---:|
+| **Accuracy** (pass@1, box-gated) | 18.7% | **80.0%** | **+61.3** |
+| `<think>…</think>` tag rate | 0.0% | 99.1% | +99.1 |
+| Correct order (`<think>…</think>…\boxed`) | 0.0% | 98.9% | +98.9 |
+| Numbered-steps rate | 44.7% | 100.0% | +55.3 |
+| Display-math rate | 31.0% | 97.2% | +66.2 |
+| Perfect-format rate | 0.0% | 0.0% | 0.0 |
+| Avg answer boxes / sample | 0.52 | 8.09 | +7.6 |
+| Generation-truncated rate | 70.5% | 100.0% | +29.5 |
+| Avg output length (tokens) | 801 | 1024 (cap) | — |
+
+> [!NOTE]
+> **The core R1-Zero effect worked.** Pure RL (no SFT) lifted GSM8K accuracy **18.7% → 80.0%**
+> and grew the target reasoning format *from scratch*: the base model never emits `<think>`
+> tags (0%), while the trained model reasons inside `<think>…</think>` with numbered steps and
+> display math (~99%) and answers with `\(\boxed{N}\)`. Structure and accuracy both emerged
+> from a rule-based reward alone.
+
+> [!WARNING]
+> **A degeneration remains.** The trained model solves the problem correctly on the first
+> pass, then **repeats the whole solution block until it hits the 1024-token cap** — every
+> output is truncated (100%) and carries ~8 answer boxes, so `perfect-format rate` is 0%
+> (perfect requires exactly one `<think>`/`</think>`/`\boxed`). Accuracy is unaffected (the
+> first box is correct), but the outputs are wasteful.
+>
+> The current reward doesn't catch this: its repetition penalty only scans *consecutive word
+> n-grams (≤8 words)* — so it kills short "the answer is 5 the answer is 5" loops (base:
+> 12.1% → trained: 0.5%) but **misses block-level repetition** (an ~80-word solution has a
+> period far larger than 8 words), and the truncation proxy ("no `\boxed{}`") never fires
+> because these outputs *do* contain boxes. Fixing it means penalizing block-level repetition
+> (e.g. `avg boxes/sample > 1`) and giving the reward a real truncation signal. See
+> [`docs/reward_design_lessons.md`](docs/reward_design_lessons.md).
+
+<details>
+<summary>Sample — trained model: correct solution, then the block repeats (truncated at the cap)</summary>
+
+```text
+Question: Janet's ducks lay 16 eggs per day. She eats three for breakfast ... How much does she make daily?
+
+Let's break down the problem step by step ...
+   Eggs left for the market = 16 - 3 - 4 = 9
+   Revenue = 9 x 2 = 18
+Therefore, ... \[ \boxed{18} \]
+
+<think>
+1. Total eggs per day. \[ 16 \]
+...
+5. Revenue. \[ 9 \times 2 = 18 \]
+</think>
+The final answer is \(\boxed{18}\).
+
+<think>                      <-- the entire block above repeats ~8x until the 1024-token cap
+1. Total eggs per day. \[ 16 \]
+...
+```
+</details>
+
+Reproduce: `results/base_vllm.{txt,json}` and `results/trained699_vllm.{txt,json}`
+(regenerate with `python src/evaluation/run_eval.py` per model).
 
 ## Repository layout
 
@@ -37,7 +105,6 @@ results/                  # Evaluation outputs (json + txt), created at runtime.
 models/ data/ checkpoints/  # Base model, processed data, training checkpoints.
 ```
 
-
 ## Setup
 
 - Python env with **verl**, **`TransferQueue==0.1.8`** (needed by verl's V1 task runner),
@@ -66,10 +133,11 @@ models/ data/ checkpoints/  # Base model, processed data, training checkpoints.
 
 4. **Merge a checkpoint into a standard HF model** (evaluation loads this directly)
    ```bash
-   # Edit CKPT_DIR / OUT_DIR / DTYPE at the top of the file, then:
-   python src/tools/merge_ckpt.py
+   # Set CHECKPOINT (the global_step_N dir to merge) in src/paths.py, then:
+   python src/tools/merge_ckpt.py           # -> <CHECKPOINT>/merged_hf
    ```
-   For general (multi-shard) checkpoints you can also use verl's own merger:
+   The script auto-locates the FSDP shard under `actor/` (searching recursively if needed) and
+   merges the LoRA weights. For multi-shard (multi-GPU) checkpoints use verl's own merger:
    `python -m verl.model_merger merge --backend fsdp --local_dir <ckpt>/actor --target_dir <out>`.
 
 5. **Evaluate**
@@ -94,8 +162,8 @@ All evaluation settings live in `src/evaluation/config.py` (`EvalConfig`), set i
 | `backend`        | `"vllm"` (GPU, fast) or `"transformers"` (GPU/CPU).               |
 | `device`,`dtype` | transformers backend; `device="cpu"` forces float32.              |
 | `num_samples`    | `0` = full test set (1319); otherwise the first N (shuffled).      |
-| `max_new_tokens`,`temperature`,`batch_size`,`seed` | generation controls.            |
-| `preview`        | How many sample generations to print/save.                        |
+| `max_new_tokens`,`temperature`,`top_p`,`repetition_penalty` | generation controls (`temperature=0` = greedy). |
+| `batch_size`,`seed`,`preview` | transformers batch size; shuffle seed; #samples to print/save. |
 
 ## Unified scoring criteria
 
@@ -129,3 +197,4 @@ sample (`>1` flags repetition), and average output length (tokens).
 - `docs/tuning_and_memory_guide.md` — tuning and fitting larger models on 24 GB.
 - `docs/reward_design_lessons.md` — why the reward looks the way it does (the "repeat to
   2048" failure and how the reward was reshaped to fix it).
+- `docs/interview_prep.md` — project walkthrough + post-training / verl-tuning Q&A (中文).

@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-07-15T12:11:43",
+  "config": {
+    "model_path": "/root/autodl-tmp/checkpoints/r1zero-gsm8k/qwen1.5b-grpov2/global_step_699/merged_hf",
+    "run_name": "trained",
+    "backend": "vllm",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "num_samples": 0,
+    "max_new_tokens": 1024,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "batch_size": 32,
+    "seed": 42
+  },
+  "metrics": {
+    "n": 1319,
+    "acc": 0.7998483699772555,
+    "gen_truncated_rate": 1.0,
+    "no_box_rate": 0.006065200909780136,
+    "repetition_rate": 0.004548900682335102,
+    "tag_rate": 0.9909021986353298,
+    "order_rate": 0.9893858984078847,
+    "perfect_rate": 0.0,
+    "steps_rate": 1.0,
+    "math_rate": 0.9719484457922669,
+    "multiline_rate": 1.0,
+    "avg_n_boxed": 8.092494313874147,
+    "avg_len": 1024.0
+  },
+  "previews": [
+    {
+      "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+      "gen": "Let's break down the problem step by step to determine how much Janet makes every day at the farmers' market.\n\n1. **Calculate the total number of eggs laid per day:**\n   Janet's ducks lay 16 eggs per day.\n\n2. **Calculate the number of eggs eaten for breakfast:**\n   Janet eats 3 eggs for breakfast every morning.\n   \\[\n   \\text{Eggs eaten for breakfast} = 3\n   \\]\n\n3. **Calculate the number of eggs used to bake muffins:**\n   Janet bakes muffins for her friends every day using 4 eggs.\n   \\[\n   \\text{Eggs used for muffins} = 4\n   \\]\n\n4. **Calculate the number of eggs left for the farmers' market:**\n   Subtract the eggs eaten for breakfast and the eggs used for muffins from the total number of eggs laid.\n   \\[\n   \\text{Eggs left for the market} = 16 - 3 - 4\n   \\]\n   \\[\n   \\text{Eggs left for the market} = 16 - 7 = 9\n   \\]\n\n5. **Calculate the revenue from selling the eggs at the farmers' market:**\n   Janet sells each egg for $2.\n   \\[\n   \\text{Revenue from selling eggs} = 9 \\times 2\n   \\]\n   \\[\n   \\text{Revenue from selling eggs} = 18\n   \\]\n\nTherefore, the amount Janet makes every day at the farmers' market is:\n\\[\n\\boxed{18}\n\\]\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n3. Number of eggs used for muffins.\n\\[ 4 \\]\n\n4. Number of eggs left for the market.\n\\[ 16 - 3 - 4 = 9 \\]\n\n5. Revenue from selling the eggs.\n\\[ 9 \\times 2 = 18 \\]\n</think>\nThe final answer is \\(\\boxed{18}\\).\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n3. Number of eggs used for muffins.\n\\[ 4 \\]\n\n4. Number of eggs left for the market.\n\\[ 16 - 3 - 4 = 9 \\]\n\n5. Revenue from selling the eggs.\n\\[ 9 \\times 2 = 18 \\]\n</think>\nThe final answer is \\(\\boxed{18}\\).\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n3. Number of eggs used for muffins.\n\\[ 4 \\]\n\n4. Number of eggs left for the market.\n\\[ 16 - 3 - 4 = 9 \\]\n\n5. Revenue from selling the eggs.\n\\[ 9 \\times 2 = 18 \\]\n</think>\nThe final answer is \\(\\boxed{18}\\).\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n3. Number of eggs used for muffins.\n\\[ 4 \\]\n\n4. Number of eggs left for the market.\n\\[ 16 - 3 - 4 = 9 \\]\n\n5. Revenue from selling the eggs.\n\\[ 9 \\times 2 = 18 \\]\n</think>\nThe final answer is \\(\\boxed{18}\\).\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n3. Number of eggs used for muffins.\n\\[ 4 \\]\n\n4. Number of eggs left for the market.\n\\[ 16 - 3 - 4 = 9 \\]\n\n5. Revenue from selling the eggs.\n\\[ 9 \\times 2 = 18 \\]\n</think>\nThe final answer is \\(\\boxed{18}\\).\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n3. Number of eggs used for muffins.\n\\[ 4 \\]\n\n4. Number of eggs left for the market.\n\\[ 16 - 3 - 4 = 9 \\]\n\n5. Revenue from selling the eggs.\n\\[ 9 \\times 2 = 18 \\]\n</think>\nThe final answer is \\(\\boxed{18}\\).\n\n<think>\n1. Total number of eggs laid per day.\n\\[ 16 \\]\n\n2. Number of eggs eaten for breakfast.\n\\[ 3 \\]\n\n",
+      "pred": "18",
+      "gt": "18",
+      "correct": true,
+      "perfect": false,
+      "repeated": false,
+      "no_box": false,
+      "gen_truncated": true,
+      "n_boxed": 7,
+      "len": 1024
+    },
+    {
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+      "gen": "Let's break down the problem step by step to determine the total number of bolts of fiber needed to make the robe.\n\n1. **Determine the amount of blue fiber needed:**\n   - The robe takes 2 bolts of blue fiber.\n\n2. **Determine the amount of white fiber needed:**\n   - The robe takes half as much white fiber as blue fiber.\n   - Therefore, the amount of white fiber needed is:\n     \\[\n     \\frac{2 \\text{ bolts of blue fiber}}{2} = 1 \\text{ bolt of white fiber}\n     \\]\n\n3. **Calculate the total number of bolts of fiber:**\n   - The total number of bolts is the sum of the blue fiber and the white fiber:\n     \\[\n     2 \\text{ bolts of blue fiber} + 1 \\text{ bolt of white fiber} = 3 \\text{ bolts in total}\n     \\]\n\nTherefore, the total number of bolts of fiber needed is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\boxed{3}\\).\n\n<think>\n1. Amount of blue fiber.\n\\[ 2 \\text{ bolts} \\]\n2. Amount of white fiber.\n\\[ \\frac{2 \\text{ bolts}}{2} = 1 \\text{ bolt} \\]\n3. Total number of bolts.\n\\[ 2 + 1 = 3 \\]\n</think>\nThe final answer is \\(\\",
+      "pred": "3",
+      "gt": "3",
+      "correct": true,
+      "perfect": false,
+      "repeated": false,
+      "no_box": false,
+      "gen_truncated": true,
+      "n_boxed": 10,
+      "len": 1024
+    },
+    {
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?",
+      "gen": "Let's break down the problem step by step to determine Josh's profit.\n\n1. **Initial Cost of the House:**\n   Josh buys a house for $80,000.\n\n2. **Cost of Repairs:**\n   Josh puts in $50,000 in repairs.\n\n3. **Increase in Value:**\n   The value of the house increases by 150%.\n\n4. **Calculate the Increase in Value:**\n   To find the increase in value, we calculate 150% of the initial cost of the house.\n   \\[\n   \\text{Increase in Value} = 80,000 \\times \\frac{150}{100} = 80,000 \\times 1.5 = 120,000\n   \\]\n\n5. **Total Value of the House After Repairs:**\n   The total value of the house after the repairs is the initial cost plus the increase in value.\n   \\[\n   \\text{Total Value} = 80,000 + 120,000 = 200,000\n   \\]\n\n6. **Calculate the Profit:**\n   The profit is the total value of the house after repairs minus the initial cost of the house plus the repairs.\n   \\[\n   \\text{Profit} = 200,000 - (80,000 + 50,000) = 200,000 - 130,000 = 70,000\n   \\]\n\nTherefore, Josh's profit is \\(\\boxed{70000}\\).\n\n<think>\n1. Initial cost of the house.\n\\[ 80,000 \\]\n2. Cost of repairs.\n\\[ 50,000 \\]\n3. Increase in value.\n\\[ 80,000 \\times 1.5 = 120,000 \\]\n4. Total value of the house.\n\\[ 80,000 + 120,000 = 200,000 \\]\n5. Profit.\n\\[ 200,000 - (80,000 + 50,000) = 70,000 \\]\n</think>\nThe final answer is \\(\\boxed{70000}\\).\n\n<think>\n1. Initial cost of the house.\n\\[ 80,000 \\]\n2. Cost of repairs.\n\\[ 50,000 \\]\n3. Increase in value.\n\\[ 80,000 \\times 1.5 = 120,000 \\]\n4. Total value of the house.\n\\[ 80,000 + 120,000 = 200,000 \\]\n5. Profit.\n\\[ 200,000 - (80,000 + 50,000) = 70,000 \\]\n</think>\nThe final answer is \\(\\boxed{70000}\\).\n\n<think>\n1. Initial cost of the house.\n\\[ 80,000 \\]\n2. Cost of repairs.\n\\[ 50,000 \\]\n3. Increase in value.\n\\[ 80,000 \\times 1.5 = 120,000 \\]\n4. Total value of the house.\n\\[ 80,000 + 120,000 = 200,000 \\]\n5. Profit.\n\\[ 200,000 - (80,000 + 50,000) = 70,000 \\]\n</think>\nThe final answer is \\(\\boxed{70000}\\).\n\n<think>\n1. Initial cost of the house.\n\\[ 80,000 \\]\n2. Cost of repairs.\n\\[ 50,000 \\]\n3. Increase in value.\n\\[ 80,000 \\times 1.5 = 120,000 \\]\n4. Total value of the house.\n\\[ 80,000 + 120,000 = 200,000 \\]\n5. Profit.\n\\[ 200,000 - (80,000 + 50,000) = 70,000 \\]\n</think>\nThe final answer is \\(\\boxed{70000}\\).\n\n<think>\n1. Initial cost of the house.\n\\[ 80",
+      "pred": "70000",
+      "gt": "70000",
+      "correct": true,
+      "perfect": false,
+      "repeated": false,
+      "no_box": false,
+      "gen_truncated": true,
+      "n_boxed": 5,
+      "len": 1024
+    }
+  ]
+}
